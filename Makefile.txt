@@ -1,0 +1,25 @@
+CXX = g++
+CXXFLAGS = -Wall -std=c++11 -O2
+TARGET = program
+SOURCE = matrix.cpp
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCE)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SOURCE)
+
+clean:
+	rm -f $(TARGET)
+	rm -f matrix.txt inverse_matrix.txt
+
+valgrind: $(TARGET)
+	valgrind --leak-check=full --show-leak-kinds=all ./$(TARGET) generate 100
+
+test: $(TARGET)
+	./$(TARGET) generate 10
+
+files:
+	@echo "=== Matrix files ==="
+	@ls -la matrix.txt inverse_matrix.txt 2>/dev/null || echo "Files not found"
+
+.PHONY: all clean valgrind test files
